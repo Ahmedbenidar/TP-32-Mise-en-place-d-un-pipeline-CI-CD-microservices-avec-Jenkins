@@ -75,7 +75,7 @@ docker compose -f jenkins-compose.yml up -d --build
 Accès :
 
 - Gateway : <http://localhost:8081/cars> et <http://localhost:8081/clients>
-- Jenkins : <http://localhost:8090> (utilisateur `mohameddani`)
+- Jenkins : <http://localhost:8090> 
 - SonarQube : <http://localhost:9999>
 - Eureka : <http://localhost:8762>
 
@@ -89,15 +89,4 @@ ngrok http 8090
 #   Event        : Just the push event
 ```
 
-## Vérification
 
-```bash
-docker compose -f deploy/docker-compose.yml ps
-docker ps --format "table {{.Names}}\t{{.Image}}\t{{.Status}}"
-curl http://localhost:8081/actuator/health
-```
-
-
-## Déclenchement automatique
-
-Le job Jenkins 	p32-cicd-microservices est configuré avec **Poll SCM** (* * * * *) : à chaque git push sur main, Jenkins détecte le nouveau commit et lance automatiquement le pipeline.
